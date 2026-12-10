@@ -6,15 +6,15 @@
 //! The application must provide a `critical-section` implementation.
 
 use crate::BmiData;
-#[cfg(all(feature = "embassy", not(feature = "hazard3")))]
+#[cfg(all(feature = "embassy", not(feature = "hasard")))]
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, signal::Signal};
-#[cfg(feature = "hazard3")]
-use hazard3_sync_backend::{blocking_mutex::raw::CriticalSectionRawMutex, signal::Signal};
+#[cfg(feature = "hasard")]
+use hasard_sync_backend::{blocking_mutex::raw::CriticalSectionRawMutex, signal::Signal};
 
 /// Latest accelerometer sample.
-#[cfg(any(feature = "hazard3", feature = "embassy"))]
+#[cfg(any(feature = "hasard", feature = "embassy"))]
 pub static ACCEL_SIGNAL: Signal<CriticalSectionRawMutex, BmiData> = Signal::new();
 
 /// Latest gyroscope sample.
-#[cfg(any(feature = "hazard3", feature = "embassy"))]
+#[cfg(any(feature = "hasard", feature = "embassy"))]
 pub static GYRO_SIGNAL: Signal<CriticalSectionRawMutex, BmiData> = Signal::new();

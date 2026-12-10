@@ -4,23 +4,23 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
-//! # hazard3-gy-bmi160
+//! # hasard-gy-bmi160
 //!
 //! Asynchronous `no_std` I2C driver for the Bosch BMI160 IMU.
 //!
 //! The driver provides raw accelerometer and gyroscope data. Select the
-//! `hazard3` backend (default) for RP2350 RISC-V or the `embassy` backend for
+//! `hasard` backend (default) for RP2350 RISC-V or the `embassy` backend for
 //! ARM/Cortex-M. Exactly one backend must be enabled.
 
-#[cfg(all(feature = "hazard3", feature = "embassy"))]
-compile_error!("Features `hazard3` and `embassy` are mutually exclusive.");
+#[cfg(all(feature = "hasard", feature = "embassy"))]
+compile_error!("Features `hasard` and `embassy` are mutually exclusive.");
 
-#[cfg(not(any(feature = "hazard3", feature = "embassy")))]
-compile_error!("Enable exactly one backend: `hazard3` or `embassy`.");
+#[cfg(not(any(feature = "hasard", feature = "embassy")))]
+compile_error!("Enable exactly one backend: `hasard` or `embassy`.");
 
-#[cfg(feature = "hazard3")]
-use hazard3_time_backend::Delay;
-#[cfg(all(feature = "embassy", not(feature = "hazard3")))]
+#[cfg(feature = "hasard")]
+use hasard_time_backend::Delay;
+#[cfg(all(feature = "embassy", not(feature = "hasard")))]
 use embassy_time::Delay;
 
 pub mod signals;
@@ -77,7 +77,7 @@ where
     /// Puts the accelerometer and gyroscope into normal mode.
     ///
     /// The application must provide a time driver for the selected backend.
-    #[cfg(any(feature = "hazard3", feature = "embassy"))]
+    #[cfg(any(feature = "hasard", feature = "embassy"))]
     pub async fn init(&mut self) -> Result<(), I::Error> {
         self.init_with_delay(&mut Delay).await
     }

@@ -1,21 +1,21 @@
-# hazard3-gy-bmi160
+# hasard-gy-bmi160
 
-[![crates.io](https://img.shields.io/crates/v/hazard3-gy-bmi160.svg)](https://crates.io/crates/hazard3-gy-bmi160)
-[![docs.rs](https://docs.rs/hazard3-gy-bmi160/badge.svg)](https://docs.rs/hazard3-gy-bmi160)
+[![crates.io](https://img.shields.io/crates/v/hasard-gy-bmi160.svg)](https://crates.io/crates/hasard-gy-bmi160)
+[![docs.rs](https://docs.rs/hasard-gy-bmi160/badge.svg)](https://docs.rs/hasard-gy-bmi160)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 
 Asynchronous `no_std` I2C driver for the Bosch BMI160 six-axis IMU. It reads raw
 accelerometer and gyroscope samples and works with any `embedded-hal-async` I2C
 implementation.
 
-The driver integrates with the [Hazard3 async ecosystem](https://github.com/jorgeandrecastro/hazard3-async)
-on RP2350 Hazard3 RISC-V and also offers an Embassy backend for ARM/Cortex-M.
+The driver integrates with the [Hasard async ecosystem](https://github.com/jorgeandrecastro/hasard-async)
+on RP2350 Hasard RISC-V and also offers an Embassy backend for ARM/Cortex-M.
 
 ## Features
 
 - Async I2C access through `embedded-hal-async`
 - Raw signed 16-bit XYZ samples for the accelerometer and gyroscope
-- Hazard3 or Embassy async time and synchronization backend
+- Hasard or Embassy async time and synchronization backend
 - Optional caller-provided async startup delay
 - Global single-consumer signals for the latest accelerometer and gyroscope samples
 - `no_std`, allocation-free, and `#![forbid(unsafe_code)]`
@@ -23,27 +23,27 @@ on RP2350 Hazard3 RISC-V and also offers an Embassy backend for ARM/Cortex-M.
 
 ## Installation
 
-For RP2350 Hazard3 RISC-V, the default backend uses `hazard3-time` and
-`hazard3-sync`:
+For RP2350 Hasard RISC-V, the default backend uses `hasard-time` and
+`hasard-sync`:
 
 ```toml
 [dependencies]
-hazard3-gy-bmi160 = "0.5"
+hasard-gy-bmi160 = "0.5"
 ```
 
 For ARM/Cortex-M, disable the default backend and select Embassy:
 
 ```toml
 [dependencies]
-hazard3-gy-bmi160 = { version = "0.5", default-features = false, features = ["embassy"] }
+hasard-gy-bmi160 = { version = "0.5", default-features = false, features = ["embassy"] }
 ```
 
 Select exactly one backend. The application must configure a compatible time
 driver and executor. The global signals also require a `critical-section`
 implementation. Use matching runtime, HAL, and synchronization crates from the
-chosen ecosystem; do not mix the Hazard3 and upstream Embassy time drivers.
-See the [Hazard3 ecosystem and migration guide](https://github.com/jorgeandrecastro/hazard3-async)
-for the Hazard3 runtime and HAL configuration.
+chosen ecosystem; do not mix the Hasard and upstream Embassy time drivers.
+See the [Hasard ecosystem and migration guide](https://github.com/jorgeandrecastro/hasard-async)
+for the Hasard runtime and HAL configuration.
 
 ## Quick start
 
@@ -53,7 +53,7 @@ direct dependency:
 
 ```rust
 use embedded_hal_async::i2c::I2c;
-use hazard3_gy_bmi160::{Bmi160, BmiData};
+use hasard_gy_bmi160::{Bmi160, BmiData};
 
 async fn read_samples<I>(i2c: I) -> Result<(BmiData, BmiData), I::Error>
 where

@@ -9,8 +9,8 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Migrated the package to the `hazard3-gy-bmi160` crate name.
-- Added selectable Hazard3 (default) and Embassy time and synchronization
+- Migrated the package to the `hasard-gy-bmi160` crate name.
+- Added selectable Hasard (default) and Embassy time and synchronization
   backends.
 - Added `init_with_delay` for an application-provided async delay, while `init`
   uses the selected time backend.
